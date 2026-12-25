@@ -51,14 +51,6 @@ const Skills = () => {
       id="skills"
       className="relative py-12 sm:py-16 md:py-20 lg:py-10 overflow-hidden"
     >
-      {/* Grid lines background */}
-      <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-teal-500 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-pink-500 to-transparent" />
-        <div className="absolute left-1/3 top-0 w-px h-full bg-gradient-to-b from-transparent via-teal-500/30 to-transparent" />
-        <div className="absolute right-1/3 top-0 w-px h-full bg-gradient-to-b from-transparent via-pink-500/30 to-transparent" />
-      </div>
-
       <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         {/* Section header */}
         <div
@@ -67,11 +59,7 @@ const Skills = () => {
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-2">
-            <span className="text-green-500">$</span>{" "}
-            <span className="text-blue-400">cat</span> skills.json
-          </div>
-          <h2 className="font-mono text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
             Technical{" "}
             <span className="text-teal-500 dark:text-teal-400">
               Skills
@@ -88,16 +76,10 @@ const Skills = () => {
             <div
               key={category.title}
               style={{ transitionDelay: gridVisible ? `${i * 100}ms` : "0ms" }}
-              className={`group relative bg-black border border-white/10 hover:border-blue-500/50 transition-all duration-500 ${
+              className={`group relative rounded-lg border border-slate-200 bg-white transition-colors duration-200 dark:border-white/10 dark:bg-[#17191b] ${
                 gridVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
-              {/* Corner accents */}
-              <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-
               <div className="p-4 sm:p-5 md:p-6">
                 {/* Card header */}
                 <div className="flex items-center justify-between mb-4 sm:mb-5 md:mb-6 pb-3 sm:pb-4 border-b border-white/10">
@@ -121,7 +103,7 @@ const Skills = () => {
               </div>
 
               {/* Card footer */}
-              <div className="px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 border-t border-white/10 bg-white/[0.02]">
+              <div className="px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 border-t border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.02]">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[9px] sm:text-[10px] text-gray-600 uppercase">
                     {category.title.toLowerCase()}
@@ -134,19 +116,6 @@ const Skills = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Footer terminal line */}
-        <div className="mt-8 sm:mt-10 md:mt-12 lg:mt-16 pt-4 sm:pt-6 md:pt-8 border-t border-white/10">
-          <div className="font-mono text-[10px] sm:text-xs text-gray-600 flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="text-green-500">$</span>
-            <span className="text-blue-400">./display_skills.sh</span>
-            <span className="hidden sm:inline">--mode=interactive</span>
-            <span className="hidden sm:inline text-gray-700">|</span>
-            <span className="hidden sm:inline text-teal-400">grep</span>
-            <span className="hidden sm:inline">&quot;proficiency &gt; 80&quot;</span>
-            <span className="animate-pulse">_</span>
-          </div>
         </div>
       </div>
     </section>

@@ -45,11 +45,7 @@ const Portfolio = () => {
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-2">
-            <span className="text-green-500">$</span>{" "}
-            <span className="text-blue-400">cat</span> portfolio.json
-          </div>
-          <h2 className="font-mono text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
             Selected{" "}
             <span className="text-teal-500 dark:text-teal-400">
               Work
@@ -284,19 +280,6 @@ const Portfolio = () => {
           </FramerMotion.motion.div>
         )}
       </FramerMotion.AnimatePresence>
-
-      {/* Footer terminal line */}
-      <div className={`px-4 sm:px-6 md:px-8 lg:px-18 mt-8 sm:mt-10 pt-4 sm:pt-6 border-t ${isDark ? "border-white/10" : "border-slate-200/60"}`}>
-        <div className={`font-mono text-[10px] sm:text-xs flex flex-wrap items-center gap-1.5 sm:gap-2 ${isDark ? "text-gray-600" : "text-slate-400"}`}>
-          <span className="text-teal-400">$</span>
-          <span className="text-cyan-400">./list_projects.sh</span>
-          <span className="hidden sm:inline">--filter=live</span>
-          <span className={`hidden sm:inline ${isDark ? "text-gray-700" : "text-slate-300"}`}>|</span>
-          <span className="hidden sm:inline text-teal-400">grep</span>
-          <span className="hidden sm:inline">&quot;status=deployed&quot;</span>
-          <span className="animate-pulse text-teal-400">_</span>
-        </div>
-      </div>
     </section>
   );
 };

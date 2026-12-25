@@ -658,16 +658,10 @@ const AdminDashboard = ({ onBackToPortfolio }) => {
         <div
           className={`relative rounded-3xl p-6 sm:p-8 mb-8 border overflow-hidden shadow-xl ${
             isDark
-              ? "bg-gradient-to-r from-teal-950/40 via-[#1e1e1e] to-[#181818] border-teal-500/20 shadow-black/40"
-              : "bg-gradient-to-r from-teal-50 via-white to-white border-teal-200 shadow-gray-200/60"
+              ? "bg-[#1b1d1f] border-teal-500/20 shadow-black/40"
+              : "bg-white border-teal-200 shadow-gray-200/60"
           }`}
         >
-          <div
-            className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full opacity-20 blur-3xl"
-            style={{
-              background: "radial-gradient(circle, #2dd4bf 0%, transparent 70%)",
-            }}
-          />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>

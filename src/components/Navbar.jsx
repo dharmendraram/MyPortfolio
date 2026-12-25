@@ -46,10 +46,10 @@ const Navbar = () => {
              bottom-4 left-1/2 -translate-x-1/2 z-50 p-1.5
              lg:top-5 lg:bottom-auto lg:left-auto lg:right-6 lg:translate-x-0
              w-[min(92%,420px)] lg:w-auto
-             rounded-full flex justify-center shadow-2xl backdrop-blur-xl transition-all ${
+             rounded-lg flex justify-center shadow-md transition-all ${
                isDark 
-                 ? 'bg-[#181818]/80 border border-white/15' 
-                 : 'bg-white/85 border border-gray-900/10'
+                 ? 'bg-[#191b1d] border border-white/15'
+                 : 'bg-white border border-gray-900/10'
              }`}>
       <ul className={`w-full flex justify-around items-center ${
         isDark ? 'text-white' : 'text-gray-900'
@@ -62,7 +62,7 @@ const Navbar = () => {
             <button onClick={() => handleClick(item.id)}
               className={`flex items-center justify-center gap-2 cursor-pointer px-3 h-10 rounded-full transition-all duration-300 ${
                 isActive === item.id
-                  ? "bg-teal-500 text-white shadow-lg shadow-teal-500/20"
+                  ? "bg-teal-600 text-white"
                   : isDark 
                     ? "hover:bg-white/10 text-neutral-300" 
                     : "hover:bg-gray-900/5 text-gray-600"

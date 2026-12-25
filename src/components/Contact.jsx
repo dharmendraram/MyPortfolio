@@ -83,11 +83,7 @@ const Contact = () => {
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-2">
-            <span className="text-teal-400">$</span>{" "}
-            <span className="text-cyan-400">cat</span> contact.json
-          </div>
-          <h2 className={`font-mono text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
             Let's build something{" "}
             <span className="text-teal-500 dark:text-teal-400">
               extraordinary.
@@ -214,7 +210,7 @@ const Contact = () => {
                 </div>
 
                 <button type="submit" disabled={loading}
-                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-teal-500 via-teal-600 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-medium text-sm shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 px-6 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <><LuLoader className="animate-spin text-base" /><span>Sending message...</span></>
@@ -225,19 +221,6 @@ const Contact = () => {
               </form>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Footer terminal line */}
-      <div className={`px-4 sm:px-6 md:px-8 lg:px-16 mt-8 sm:mt-10 md:mt-12 pt-4 sm:pt-6 border-t ${isDark ? "border-white/10" : "border-slate-200/60"}`}>
-        <div className={`font-mono text-[10px] sm:text-xs flex flex-wrap items-center gap-1.5 sm:gap-2 ${isDark ? "text-gray-600" : "text-slate-400"}`}>
-          <span className="text-teal-400">$</span>
-          <span className="text-cyan-400">./send_message.sh</span>
-          <span className="hidden sm:inline">--channel=whatsapp</span>
-          <span className={`hidden sm:inline ${isDark ? "text-gray-700" : "text-slate-300"}`}>|</span>
-          <span className="hidden sm:inline text-teal-400">grep</span>
-          <span className="hidden sm:inline">&quot;status=delivered&quot;</span>
-          <span className="animate-pulse text-teal-400">_</span>
         </div>
       </div>
     </section>

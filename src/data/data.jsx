@@ -48,7 +48,6 @@ export const skillsData = [
       { name: "Python", icon: <DiPython className="text-yellow-400" />, level: 80, years: "2y" },
       { name: "Django REST framework", icon: <DiPython className="text-yellow-400" />, level: 78, years: "2y" },
       { name: "Grails", icon: <DiGrails className="text-red-600" />, level: 70, years: "2y" },
-      { name: "Spring Boot", icon: <SiSpring className="text-green-500" />, level: 50, years: "1y" },
     ],
   },
   {
@@ -56,19 +55,15 @@ export const skillsData = [
     skills: [
       { name: "MySQL", icon: <SiMysql className="text-blue-400" />, level: 90, years: "2y" },
       { name: "PostgreSQL", icon: <SiPostgresql className="text-sky-500" />, level: 70, years: "1y" },
-      { name: "MongoDB", icon: <SiMongodb className="text-green-500" />, level: 60, years: "1y" },
     ],
   },
   {
     title: "Frontend Development",
     skills: [
       { name: "React JS", icon: <FaReact className="text-cyan-400" />, level: 85, years: "2y" },
-      { name: "Next.js", icon: <RiNextjsFill className="text-white" />, level: 80, years: "2y" },
-      { name: "TypeScript", icon: <SiTypescript className="text-blue-400" />, level: 85, years: "2y" },
       { name: "JavaScript", icon: <FaJs className="text-yellow-400" />, level: 90, years: "3y" },
       { name: "HTML5 / CSS3", icon: <FaHtml5 className="text-orange-500" />, level: 90, years: "3y" },
       { name: "Tailwind CSS", icon: <RiTailwindCssFill className="text-teal-400" />, level: 85, years: "2y" },
-      { name: "Bootstrap", icon: <FaBootstrap className="text-purple-600" />, level: 90, years: "3y" },
       
     ],
   },
@@ -304,18 +299,17 @@ export const experiences = [
     title: "Full-Stack Developer",
     period: "Jul 2025 - Present",
     description:
-      "Developed dynamic and scalable web applications using the MERN stack, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
+      "Build and maintain web applications at NIRC, developing RESTful APIs with Python and Django or Java and Grails, and creating responsive interfaces with React, JavaScript, HTML, CSS, and Tailwind CSS. Work with MySQL to support application data and backend services.",
     skills: [
       "HTML",
       "CSS",
       "JavaScript",
       "React JS",
-      "TypeScript",
-      "Node JS",
       "Tailwind CSS",
       "MySQL",
       "Python & Django",
       "Java Grails",
+      "RESTful APIs",
     ],
   },
   {
@@ -331,10 +325,8 @@ export const experiences = [
       "CSS",
       "JavaScript",
       "React JS",
-      "Next JS",
-      "TypeScript",
       "Tailwind CSS",
-      "Bootstrap",
+      "RESTful APIs",
       "Git/GitHub/GitLab",
     ],
   },

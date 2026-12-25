@@ -3,23 +3,13 @@ import { useTheme } from "../context/ThemeContext";
 
 const GridLine = () => {
   const { isDark } = useTheme();
-  const gridColor = isDark ? '#555555' : '#cccccc';
+  const gridColor = isDark ? 'border-white/10' : 'border-slate-300/70';
   
   return (
     <Fragment>
       <div className="relative w-full h-full">
-        <div 
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            background: `repeating-linear-gradient(to-right,transparent,transparent 24px,${gridColor} 24px,${gridColor} 25px)`
-          }}
-        ></div>
-        <div 
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            background: `repeating-linear-gradient(to-bottom,transparent,transparent 24px,${gridColor} 24px,${gridColor} 25px)`
-          }}
-        ></div>
+        <div className={`absolute inset-x-0 top-1/3 border-t ${gridColor}`} />
+        <div className={`absolute inset-x-0 top-2/3 border-t ${gridColor}`} />
       </div>
     </Fragment>
   );

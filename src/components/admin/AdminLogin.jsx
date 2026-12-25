@@ -69,19 +69,6 @@ const AdminLogin = ({ onBackToPortfolio }) => {
       }`}
     >
       {/* Background Ambience & Lighting */}
-      <div
-        className="pointer-events-none absolute -top-48 left-1/2 -translate-x-1/2 w-[720px] h-[520px] rounded-full opacity-20 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, #2dd4bf 0%, #0f766e 50%, transparent 70%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-48 right-12 w-[520px] h-[520px] rounded-full opacity-15 blur-3xl"
-        style={{
-          background: "radial-gradient(circle, #0ea5e9 0%, transparent 70%)",
-        }}
-      />
 
       {/* Top Bar Navigation */}
       <header className="relative z-10 container mx-auto px-6 py-6 flex items-center justify-between">
@@ -279,7 +266,7 @@ const AdminLogin = ({ onBackToPortfolio }) => {
               className={`w-full py-3 px-4 rounded-xl font-bold tracking-wide transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-lg mt-3 ${
                 isLoading
                   ? "opacity-75 cursor-not-allowed bg-teal-600 text-white"
-                  : "bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 text-white hover:shadow-teal-500/25 active:scale-[0.99]"
+                  : "bg-teal-600 hover:bg-teal-700 text-white hover:shadow-teal-500/25 active:scale-[0.99]"
               }`}
             >
               {isLoading ? (

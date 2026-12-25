@@ -33,11 +33,7 @@ const Experience = () => {
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-2">
-            <span className="text-teal-400">$</span>{" "}
-            <span className="text-cyan-400">cat</span> experience.json
-          </div>
-          <h2 className={`font-mono text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
             Engineering journey &{" "}
             <span className="text-teal-500 dark:text-teal-400">
               academic track.
@@ -153,19 +149,6 @@ const Experience = () => {
               </div>
             );
           })}
-        </div>
-      </div>
-
-      {/* Footer terminal line */}
-      <div className={`px-4 sm:px-6 md:px-8 lg:px-20  mt-8 sm:mt-10 md:mt-12 pt-4 sm:pt-6 border-t ${isDark ? "border-white/10" : "border-slate-200/60"}`}>
-        <div className={`font-mono text-[10px] sm:text-xs flex flex-wrap items-center gap-1.5 sm:gap-2 ${isDark ? "text-gray-600" : "text-slate-400"}`}>
-          <span className="text-teal-400">$</span>
-          <span className="text-cyan-400">./timeline.sh</span>
-          <span className="hidden sm:inline">--sort=desc</span>
-          <span className={`hidden sm:inline ${isDark ? "text-gray-700" : "text-slate-300"}`}>|</span>
-          <span className="hidden sm:inline text-teal-400">grep</span>
-          <span className="hidden sm:inline">&quot;role=engineer&quot;</span>
-          <span className="animate-pulse text-teal-400">_</span>
         </div>
       </div>
     </section>

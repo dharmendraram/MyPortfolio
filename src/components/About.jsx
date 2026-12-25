@@ -14,13 +14,13 @@ const About = () => {
 
   const bio1 = "I am Dharmendra Kumar Ram, a Full-Stack Software Developer currently engineering enterprise and public sector web platforms at the National Incubation & Research Center (NIRC) in Nepal.";
   const bio2 = "With a Bachelor's in Computer Application (BCA) from Tribhuvan University, I combine a rigorous foundation in computer science with modern engineering practices. Over the past several years, I have architected and delivered mission-critical applications including the Hospital Management System (Hamro HMS), the Government With People (GWP) citizen portal, Rakmina Recruitment, and provincial training portals.";
-  const bio3 = "My approach focuses on clean code, testable architectures, performant relational database schemas (MySQL & PostgreSQL), secure authentication pipelines, and fluid UI experiences built with React, TypeScript, and modern CSS tooling.";
+  const bio3 = "My work includes RESTful API development with Python, Django, and Java Grails, MySQL data design, and responsive interfaces built with React, JavaScript, HTML, CSS, and Tailwind CSS.";
 
   const corePillars = [
     { title: "Government & Civic Platforms", desc: "Built digital platforms for governance and provincial research organizations." },
     { title: "Hospital Management Systems (HMS)", desc: "Led development of Hamro HMS handling patient registration, records, and operations." },
-    { title: "Enterprise Backend & REST APIs", desc: "Architected high-throughput relational databases with Django, Grails, and PostgreSQL." },
-    { title: "Modern Reactive Frontends", desc: "Engineered scalable single-page apps using React, TypeScript, and modern state architecture." },
+    { title: "Backend & REST APIs", desc: "Developed APIs and application services with Python, Django, Java, and Grails." },
+    { title: "Frontend Development", desc: "Built responsive interfaces with React, JavaScript, HTML, CSS, and Tailwind CSS." },
   ];
 
   return (
@@ -36,11 +36,7 @@ const About = () => {
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-2">
-            <span className="text-teal-400">$</span>{" "}
-            <span className="text-cyan-400">cat</span> about.json
-          </div>
-          <h2 className={`font-mono text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
             Engineering with{" "}
             <span className="text-teal-500 dark:text-teal-400">
               precision & purpose.
@@ -74,7 +70,6 @@ const About = () => {
                   loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-xl backdrop-blur-md bg-black/60 border border-white/15 text-white text-xs">
                   <div className="flex items-center gap-2">
                     <LuMapPin className="text-teal-400 text-sm" />
@@ -86,7 +81,7 @@ const About = () => {
               <div className="flex flex-wrap gap-2 pt-1">
                 <span className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-300 border border-teal-500/20">Full-Stack Developer</span>
                 <span className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20">NIRC Nepal</span>
-                <span className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 border border-blue-500/20">React · Django · Grails</span>
+                <span className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 border border-blue-500/20">Python · Django · Java · Grails</span>
               </div>
             </div>
           </div>
@@ -157,19 +152,6 @@ const About = () => {
               </button>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Footer terminal line */}
-      <div className={`px-4 sm:px-6 md:px-8 lg:px-14 mt-4 sm:mt-4 md:mt-6 pt-4 sm:pt-6 border-t ${isDark ? "border-white/10" : "border-slate-200/60"}`}>
-        <div className={`font-mono text-[10px] sm:text-xs flex flex-wrap items-center gap-1.5 sm:gap-2 ${isDark ? "text-gray-600" : "text-slate-400"}`}>
-          <span className="text-teal-400">$</span>
-          <span className="text-cyan-400">./load_profile.sh</span>
-          <span className="hidden sm:inline">--section=about</span>
-          <span className={`hidden sm:inline ${isDark ? "text-gray-700" : "text-slate-300"}`}>|</span>
-          <span className="hidden sm:inline text-teal-400">grep</span>
-          <span className="hidden sm:inline">&quot;developer&quot;</span>
-          <span className="animate-pulse text-teal-400">_</span>
         </div>
       </div>
     </section>

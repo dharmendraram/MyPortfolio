@@ -142,9 +142,9 @@ export const downloadCV = () => {
 
   // Technical Skills — ATS keyword-optimized labels
   const skillSections = [
-    { title: "Frontend Development", items: ["HTML5", "CSS3", "SASS", "JavaScript", "TypeScript", "React.js", "Next.js", "Tailwind CSS", "Bootstrap"] },
-    { title: "Backend Development", items: ["Django", "REST API", "Java Grails", "MySQL", "MongoDB", "PostgreSQL"] },
-    { title: "Programming Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "PHP", "C"] },
+    { title: "Frontend Development", items: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"] },
+    { title: "Backend Development", items: ["RESTful APIs", "Python", "Django", "Java", "Grails", "MySQL"] },
+    { title: "Programming Languages", items: ["JavaScript", "Python", "Java"] },
     { title: "Tools & Platforms",    items: ["Git", "GitHub", "GitLab", "Agile", "Scrum", "Postman", "Figma", "Vercel", "Netlify", "VS Code"] },
   ];
 
@@ -209,7 +209,7 @@ export const downloadCV = () => {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   const profileText =
-    "Results-driven Full-Stack Developer with 2+ years of experience building and shipping 10+ production web applications across government, healthcare, and enterprise sectors. Skilled in React.js, Next.js, TypeScript, Python, Django, Java Grails, MySQL, and PostgreSQL. Cut page load times by 25%, accelerated UI delivery by 30%, and consistently met sprint deadlines in Agile environments. Experienced in end-to-end development, RESTful API integration, and cross-functional team collaboration.";
+    "Full-Stack Developer building web applications and RESTful APIs with Python, Django, Java, and Grails. Experienced with React, MySQL, JavaScript, HTML, CSS, and Tailwind CSS across government, healthcare, and enterprise projects.";
   const profileLines = doc.splitTextToSize(profileText, mainW);
   profileLines.forEach((line, i) => {
     const last = i === profileLines.length - 1;
@@ -228,13 +228,13 @@ export const downloadCV = () => {
       company: "National Incubation & Research Center (NIRC)",
       period: "Jul 2024 – Present",
       bullets: [
-        "Architected and shipped 6+ full-stack web applications for government and enterprise clients using React.js, TypeScript, Django, and Java Grails.",
+        "Built full-stack web applications for government and enterprise clients using React, Django, and Java Grails.",
         "Cut average page load times by 25% by implementing code splitting, lazy loading, and asset optimization.",
         "Built and integrated 10+ RESTful APIs, reducing average API response time by 20%.",
         "Led a cross-functional team of 5+ developers, consistently delivering sprint features 20% ahead of schedule in an Agile/Scrum workflow.",
-        "Optimized MySQL and PostgreSQL queries, reducing average database response times by 30%.",
+        "Worked with MySQL schemas and queries to support application features.",
       ],
-      skills: ["React.js", "TypeScript", "Tailwind CSS", "Python", "Django", "Java Grails", "MySQL", "PostgreSQL", "REST API", "Agile"],
+      skills: ["React", "Tailwind CSS", "Python", "Django", "Java", "Grails", "MySQL", "RESTful APIs"],
     },
     {
       title: "Frontend Developer",
