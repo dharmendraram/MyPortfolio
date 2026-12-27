@@ -26,13 +26,13 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative py-6 sm:py-6 md:py-6 lg:py-12 border-t border-slate-200/60 dark:border-white/10 overflow-hidden"
+      className="relative scroll-mt-20 overflow-hidden border-t border-slate-200/60 py-16 dark:border-white/10 sm:py-20 lg:py-24"
     >
-      <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         {/* Section Header */}
         <div
           ref={headerRef}
-          className={`mb-10 sm:mb-12 md:mb-16 transition-all duration-700 ease-out ${
+          className={`mb-10 max-w-3xl transition-all duration-700 ease-out sm:mb-12 ${
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >

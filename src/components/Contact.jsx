@@ -73,13 +73,13 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative py-10 border-t border-slate-200/60 dark:border-white/10 overflow-hidden"
+      className="relative scroll-mt-20 overflow-hidden border-t border-slate-200/60 py-16 dark:border-white/10 sm:py-20 lg:py-24"
     >
-      <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         {/* Section Header */}
         <div
           ref={headerRef}
-          className={`mb-5 transition-all duration-700 ease-out ${
+          className={`mb-10 max-w-3xl transition-all duration-700 ease-out sm:mb-12 ${
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -118,7 +118,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 dark:text-neutral-400 block font-medium">Direct Email</span>
-                  <span className="text-sm font-semibold text-slate-800 dark:text-neutral-200 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">dharmendraram7852@gmail.com</span>
+                  <span className="text-xs font-semibold text-slate-800 dark:text-neutral-200 group-hover:text-teal-500 dark:group-hover:text-teal-400 transition-colors">dharmendraram7852@gmail.com</span>
                 </div>
               </a>
 
@@ -128,7 +128,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 dark:text-neutral-400 block font-medium">Phone / Viber</span>
-                  <span className="text-sm font-semibold text-slate-800 dark:text-neutral-200 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">+977 9819745073</span>
+                  <span className="text-xs font-semibold text-slate-800 dark:text-neutral-200 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">+977 9819745073</span>
                 </div>
               </a>
             </div>
@@ -139,7 +139,7 @@ const Contact = () => {
               </div>
               <div>
                 <span className="text-xs text-slate-500 dark:text-neutral-400 block font-medium">Location</span>
-                <span className="text-sm font-semibold text-slate-800 dark:text-neutral-200">Kathmandu, Bagmati, Nepal</span>
+                <span className="text-xs font-semibold text-slate-800 dark:text-neutral-200">Kathmandu, Bagmati, Nepal</span>
               </div>
             </div>
 

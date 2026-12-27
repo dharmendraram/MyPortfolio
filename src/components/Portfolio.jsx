@@ -1,285 +1,121 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { usePortfolio } from "../context/PortfolioContext";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation } from "swiper/modules";
-import * as FramerMotion from "framer-motion";
+import { LuArrowUpRight, LuX, LuExternalLink, LuGithub } from "react-icons/lu";
 import { useTheme } from "../context/ThemeContext";
-import "swiper/css";
-import "swiper/css/navigation";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
-const FilmHoles = ({ frameNumber, bottom = false }) => (
-  <div className="film-holes" aria-hidden="true">
-    {Array.from({ length: 6 }).map((_, index) => (
-      <span className="film-hole" key={index} />
-    ))}
-    <span className={`film-frame-number ${bottom ? "film-frame-number--bottom" : ""}`}>
-      {String(frameNumber).padStart(2, "0")}
-    </span>
-  </div>
-);
-
 const Portfolio = () => {
-  const { projects: portfolioItems } = usePortfolio();
+  const { projects } = usePortfolio();
   const [selectedItem, setSelectedItem] = useState(null);
   const { isDark } = useTheme();
   const [headerRef, headerVisible] = useScrollReveal(0.1);
-  const [reelRef, reelVisible] = useScrollReveal(0.05);
-  const subText = "A selection of projects across government, healthcare, and modern web platforms.";
+  const [gridRef, gridVisible] = useScrollReveal(0.05);
 
-  const handleCardClick = (item) => {
-    setSelectedItem(item);
-  };
+  useEffect(() => {
+    if (!selectedItem) return undefined;
+    const onKeyDown = (event) => event.key === "Escape" && setSelectedItem(null);
+    document.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [selectedItem]);
 
-  const handleClose = () => {
-    setSelectedItem(null);
-  };
+  const cardSurface = isDark
+    ? "border-white/10 bg-[#17191b] text-white"
+    : "border-slate-200 bg-white text-slate-900";
 
   return (
-    <section id="portfolio" className="py-10 border-t border-[#444]">
-      <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-18">
-       {/* Section header */}
+    <section id="portfolio" className="relative scroll-mt-20 overflow-hidden border-t border-slate-200/60 py-16 dark:border-white/10 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <div
           ref={headerRef}
-          className={`mb-5 sm:mb-5 md:mb-5 transition-all duration-700 ease-out ${
-            headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
+          className={`mb-10 max-w-3xl transition-all duration-700 sm:mb-12 ${headerVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Selected{" "}
-            <span className="text-teal-500 dark:text-teal-400">
-              Work
-            </span>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Selected projects
           </h2>
-          <p className={`${isDark ? "text-neutral-400" : "text-gray-600"}`}>
-            {subText}
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-neutral-400 sm:text-base">
+            A few products and platforms I have helped build across public services, healthcare, and business.
           </p>
-
         </div>
-        </div>
-      <div className="mx-auto container">
-        {/* Cinematic film-reel carousel */}
-        <div
-          ref={reelRef}
-          className={`portfolio-reel ${isDark ? "portfolio-reel--dark" : "portfolio-reel--light"} transition-all duration-700 ease-out ${
-            reelVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <div className="portfolio-reel-fade portfolio-reel-fade--left" />
-          <div className="portfolio-reel-fade portfolio-reel-fade--right" />
 
-          <button className="portfolio-reel-nav portfolio-reel-prev" aria-label="Previous project">
-            <span aria-hidden="true">&#8249;</span>
-          </button>
-          <button className="portfolio-reel-nav portfolio-reel-next" aria-label="Next project">
-            <span aria-hidden="true">&#8250;</span>
-          </button>
-
-          <Swiper
-            className="portfolio-reel-swiper"
-            modules={[Autoplay, Navigation]}
-            slidesPerView="auto"
-            centeredSlides
-            loop
-            grabCursor
-            slideToClickedSlide
-            navigation={{
-              prevEl: ".portfolio-reel-prev",
-              nextEl: ".portfolio-reel-next",
-            }}
-            autoplay={{
-              delay: 4200,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            speed={800}
-          >
-            {portfolioItems.map((item, index) => (
-              <SwiperSlide key={item.title}>
-                <button
-                  type="button"
-                  onClick={() => handleCardClick(item)}
-                  className="film-frame"
-                  aria-label={`Open ${item.title} project details`}
-                >
-                  <FilmHoles frameNumber={index + 1} />
-                  <div className="film-image-wrap">
-                    <img src={item.image} alt={item.title} loading="lazy" />
-                    <div className="film-vignette" />
-                    <span className="film-scene-label">
-                      Project {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="film-project-info">
-                      <span>{item.company}</span>
-                      <h3>{item.title}</h3>
-                      <p>{item.category}</p>
-                    </div>
+        <div ref={gridRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {projects.map((item, index) => (
+            <button
+              type="button"
+              key={item.title}
+              onClick={() => setSelectedItem(item)}
+              style={{ transitionDelay: gridVisible ? `${Math.min(index, 5) * 70}ms` : "0ms" }}
+              className={`group overflow-hidden rounded-xl border text-left transition-colors duration-300 hover:border-teal-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111315] ${cardSurface} ${gridVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
+              aria-label={`View ${item.title} project details`}
+            >
+              <div className="flex aspect-[16/9] items-center justify-center overflow-hidden bg-slate-100 p-2 dark:bg-[#202326] sm:p-3">
+                <img src={item.image} alt={item.title} loading="lazy" className="h-full w-full object-contain" />
+              </div>
+              <div className="p-4 sm:p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-slate-500 dark:text-neutral-500">{item.company} · {item.category}</p>
+                    <h3 className="mt-1.5 text-base font-semibold tracking-tight">{item.title}</h3>
                   </div>
-                  <FilmHoles frameNumber={index + 1} bottom />
-                </button>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                  <LuArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-teal-500" />
+                </div>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-neutral-400">
+                  {item.description || "Explore the project details and technologies used."}
+                </p>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Popup Modal */}
-      <FramerMotion.AnimatePresence>
-        {selectedItem && (
-          <FramerMotion.motion.div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <FramerMotion.motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className={`rounded-lg max-w-6xl w-full p-6 relative shadow-xl border ${
-                isDark
-                  ? "bg-neutral-900 border-white/10"
-                  : "bg-white border-gray-900/10"
-              }`}
-            >
-              {/* Close Button */}
-              <button
-                onClick={handleClose}
-                className="absolute top-2 right-2 text-white/90 bg-red-700 hover:text-red-700 hover:bg-white hover:border-white cursor-pointer text-2xl border border-red-700 rounded-full w-8 h-8 flex items-center justify-center"
-              >
-                &times;
-              </button>
-              {/* Modal Content */}
-              <div className="py-3">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Image - Top on mobile, Right on desktop */}
-                  <div className="order-1 md:order-2">
-                    <img
-                      src={selectedItem.image}
-                      alt={selectedItem.title}
-                      loading="lazy"
-                      className="w-full h-full object-fill rounded-md"
-                    />
-                  </div>
-
-                  {/* Content - Bottom on mobile, Left on desktop */}
-                  <div className="order-2 md:order-1">
-                      <div className="flex items-center justify-between mb-2 me-2">
-                  
-                    {selectedItem.company === "Company" ? (
-                      <span className="text-xs px-2 py-1.5 rounded-md bg-yellow-700 text-white">
-                        {selectedItem.company}
-                      </span>
-                    ) : (
-                      <span className="text-xs px-2 py-1.5 rounded-md bg-green-500/20 text-green-600">
-                        {selectedItem.company}
-                      </span>
-                    )}
-                      <div className="flex items-center gap-1">
-                      {selectedItem.username && (
-                      <p
-                        className={`text-xs ${isDark ? "text-white/70" : "text-gray-600"}`}
-                      >
-                        User: {selectedItem.username}
-                      </p>
-                    )}
-
-                    {selectedItem.password && (
-                      <p
-                        className={`text-xs ${isDark ? "text-white/70" : "text-gray-600"}`}
-                      >
-                        Pw: {selectedItem.password}
-                      </p>
-                    )}
-                    </div>
-                  </div>
-                    <h3
-                      className={`text-2xl font-bold mb-2 ${
-                        isDark ? "text-white" : "text-gray-900"
-                      }`}
-                    >
-                      {selectedItem.title}
-                    </h3>
-                    <p
-                      className={`text-sm mb-4 ${
-                        isDark ? "text-gray-400" : "text-gray-600"
-                      }`}
-                    >
-                      Category: {selectedItem.category}
-                    </p>
-
-                    {/* Description */}
-                    <p
-                      className={`text-sm leading-relaxed mb-4 ${
-                        isDark ? "text-neutral-300" : "text-gray-700"
-                      }`}
-                    >
-                      {selectedItem.description ||
-                        "A detailed description of this project will be added soon."}
-                    </p>
-
-                    {/* Technologies */}
-                    {selectedItem.technology && (
-                      <div className="mb-4">
-                        <h4
-                          className={`font-semibold mb-2 text-sm ${
-                            isDark ? "text-white" : "text-gray-900"
-                          }`}
-                        >
-                          Technologies Used:
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {selectedItem.technology.map((tech, idx) => (
-                            <span
-                              key={idx}
-                              className={`text-xs px-2 py-1 rounded-md ${
-                                isDark
-                                  ? "bg-white/10 border border-white/20 text-gray-300"
-                                  : "bg-gray-900/10 border border-gray-900/20 text-gray-700"
-                              }`}
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Links */}
-                    <div className="flex gap-2">
-                      {selectedItem.link && (
-                        <a
-                          href={selectedItem.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-5 py-2 bg-teal-700 hover:bg-teal-900 text-white rounded-sm text-sm transition"
-                        >
-                          Visit Project Demo
-                        </a>
-                      )}
-                      {selectedItem.github && (
-                        <a
-                          href={selectedItem.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`px-5 py-2 border rounded-sm text-sm transition ${
-                            isDark
-                              ? "border-white/30 hover:bg-white/20 text-white"
-                              : "border-gray-900/30 hover:bg-gray-900/20 text-gray-900"
-                          }`}
-                        >
-                          View On Github
-                        </a>
-                      )}
-                    </div>
+      {selectedItem && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => event.target === event.currentTarget && setSelectedItem(null)}
+        >
+          <div role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className={`relative my-auto grid w-full max-w-5xl overflow-hidden rounded-3xl border shadow-2xl md:grid-cols-[1.05fr_0.95fr] ${cardSurface}`}>
+            <button type="button" onClick={() => setSelectedItem(null)} aria-label="Close project details" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur transition hover:bg-black/75">
+              <LuX className="h-5 w-5" />
+            </button>
+            <div className="flex min-h-64 items-center justify-center bg-slate-100 p-3 dark:bg-[#202326] md:min-h-full">
+              <img src={selectedItem.image} alt={selectedItem.title} className="max-h-[75vh] w-full object-contain" />
+            </div>
+            <div className="p-6 sm:p-8 lg:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-teal-600 dark:text-teal-400">{selectedItem.company} · {selectedItem.category}</p>
+              <h3 id="project-modal-title" className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{selectedItem.title}</h3>
+              <p className="mt-5 text-sm leading-7 text-slate-600 dark:text-neutral-300">
+                {selectedItem.description || "Project details will be added soon."}
+              </p>
+              {(selectedItem.username || selectedItem.password) && (
+                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">Demo access</h4>
+                  <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                    {selectedItem.username && <p><span className="text-slate-500 dark:text-neutral-500">Username </span><span className="font-medium">{selectedItem.username}</span></p>}
+                    {selectedItem.password && <p><span className="text-slate-500 dark:text-neutral-500">Password </span><span className="font-medium">{selectedItem.password}</span></p>}
                   </div>
                 </div>
-              </div>
-            </FramerMotion.motion.div>
-          </FramerMotion.motion.div>
-        )}
-      </FramerMotion.AnimatePresence>
+              )}
+              {selectedItem.technology?.length > 0 && (
+                <div className="mt-7">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">Technologies</h4>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {selectedItem.technology.map((tech) => <span key={tech} className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">{tech}</span>)}
+                  </div>
+                </div>
+              )}
+              {(selectedItem.link || selectedItem.github) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {selectedItem.link && <a href={selectedItem.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"><LuExternalLink /> Visit project</a>}
+                  {selectedItem.github && <a href={selectedItem.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold transition hover:border-teal-500/40 dark:border-white/10"><LuGithub /> Source code</a>}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

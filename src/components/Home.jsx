@@ -1,6 +1,5 @@
 import React from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import HeadingHero from "../utils/HeadingHero";
 import { useTheme } from "../context/ThemeContext";
 import user from "../assets/hero/pic3.png";
 import { downloadCV } from "../utils/generateCV";
@@ -10,223 +9,100 @@ import {
   LuMail,
   LuBriefcase,
   LuGraduationCap,
-
   LuFolderGit2,
+  LuCircleCheck,
 } from "react-icons/lu";
-
-const ImageWithGlow = ({ user }) => (
-  <div className="relative flex w-72 h-72 sm:w-88 sm:h-88 md:w-96 md:h-96 lg:w-[420px] lg:h-[420px] items-center justify-center">
-    <div className="relative z-10 h-64 w-64 sm:h-76 sm:w-76 md:h-84 md:w-84 lg:h-92 lg:w-92 overflow-hidden rounded-full border border-slate-300 dark:border-white/15">
-      <img src={user} alt="Dharmendra Kumar Ram" loading="eager" className="h-full w-full object-cover object-top" />
-    </div>
-    {/* <span className="absolute bottom-10 left-5 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:border-white/15 dark:bg-[#191c1e] dark:text-slate-200">
-      2+ years in software development
-    </span> */}
-  </div>
-);
 
 const Home = () => {
   const { isDark } = useTheme();
-
   const [heroRef, heroVisible] = useScrollReveal(0.15);
   const [statsRef, statsVisible] = useScrollReveal(0.15);
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const headerHeight = 72;
-      const elementPosition = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: elementPosition - headerHeight,
-        behavior: "smooth",
-      });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const stats = [
+    { icon: LuFolderGit2, value: "11+", label: "Live platforms", note: "Government, health & web" },
+    { icon: LuBriefcase, value: "2+ yrs", label: "Industry experience", note: "Full-stack engineering" },
+    { icon: LuGraduationCap, value: "BCA", label: "Tribhuvan University", note: "Computer applications" },
+    { icon: LuCircleCheck, value: "End-to-end", label: "Product delivery", note: "From API to interface" },
+  ];
+
   return (
-    <section
-      id="home"
-      className="relative min-h-[calc(100vh-4.5rem)] flex flex-col justify-center pt-8 pb-10  overflow-hidden"
-    >
-      <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-12">
+    <section id="home" className="relative flex min-h-[calc(100svh-5rem)] scroll-mt-20 flex-col justify-center overflow-hidden py-16 sm:py-20 lg:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <div
           ref={heroRef}
-          className={`flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8 transition-all duration-700 ease-out ${
-            heroVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          className={`grid items-center gap-12 transition-all duration-700 ease-out lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 ${
+            heroVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
-          {/* Left Narrative Column */}
-          <div className="flex-1 text-center lg:text-left">
-            
-            {/* Main Greeting & Name */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-slate-900 dark:text-white">
-              Dharmendra{" "}
-              <span className="text-teal-500 dark:text-teal-400">Kumar Ram</span>
+          <div className="order-2 text-center lg:order-1 lg:text-left">
+            {/* <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/[0.07] px-3.5 py-2 text-xs font-medium text-teal-700 dark:text-teal-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Full-Stack Developer · Kathmandu, Nepal
+            </div> */}
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-slate-950 dark:text-white sm:text-5xl md:text-6xl xl:text-7xl">
+              Dharmendra
+              <span className="block text-teal-600 dark:text-teal-400">Kumar Ram</span>
             </h1>
-
-            {/* Dynamic Role Subheading */}
-            <div className="mb-5">
-              <HeadingHero />
-            </div>
-
-            {/* Impact Statement */}
-            <p
-              className={`max-w-2xl text-base sm:text-lg leading-relaxed mb-8 mx-auto lg:mx-0 ${
-                isDark ? "text-neutral-300/90" : "text-slate-600"
-              }`}
-            >
-              Full-Stack Developer at{" "}
-              <span className="font-semibold text-teal-500 dark:text-teal-400">
-                National Incubation &amp; Research Center (NIRC)
-              </span>
-              . Building web applications and RESTful APIs with Python, Django, Java, and Grails, alongside React interfaces backed by MySQL.
+            <p className={`mx-auto mt-5 max-w-2xl text-base leading-7 sm:text-lg lg:mx-0 ${isDark ? "text-neutral-400" : "text-slate-600"}`}>
+              Building web applications and RESTful APIs with Python, Django, Java, and Grails, alongside React interfaces backed by MySQL. Currently at <span className="font-semibold text-slate-800 dark:text-neutral-200">National Incubation &amp; Research Center (NIRC)</span>.
             </p>
 
-            {/* Call to Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <button
                 type="button"
                 onClick={() => scrollToSection("portfolio")}
-                className="group px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40  active:scale-[0.98] transition-all duration-200 flex items-center gap-2 cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 transition hover:-translate-y-0.5 hover:bg-teal-700 hover:shadow-teal-600/30"
               >
-                <span>Explore Selected Work</span>
-                <LuArrowRight className="text-base group-hover:translate-x-1 transition-transform" />
+                Explore my work <LuArrowRight className="transition-transform group-hover:translate-x-1" />
               </button>
-
               <button
                 type="button"
                 onClick={downloadCV}
-                className={`px-5 py-3 rounded-xl font-medium text-sm border backdrop-blur-md transition-all duration-200 flex items-center gap-2 cursor-pointer ${
-                  isDark
-                    ? "bg-white/[0.04] hover:bg-white/[0.09] text-white border-white/10 hover:border-teal-500/40 shadow-sm shadow-black/20"
-                    : "bg-white hover:bg-slate-50 text-slate-800 border-slate-200 hover:border-teal-500/40 shadow-sm"
+                className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5 ${
+                  isDark ? "border-white/10 bg-white/[0.04] text-neutral-100 hover:border-teal-500/40 hover:bg-white/[0.07]" : "border-slate-200 bg-white text-slate-800 shadow-sm hover:border-teal-500/40 hover:bg-slate-50"
                 }`}
               >
-                <LuDownload className="text-teal-500 text-base" />
-                <span>Download Resume (PDF)</span>
+                <LuDownload className="text-teal-600 dark:text-teal-400" /> Download resume
               </button>
-
               <button
                 type="button"
                 onClick={() => scrollToSection("contact")}
-                className={`px-5 py-3 rounded-xl font-medium text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
-                  isDark
-                    ? "text-neutral-300 hover:text-white hover:bg-white/5"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                }`}
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-500/5 hover:text-teal-600 dark:text-neutral-300 dark:hover:text-teal-300"
               >
-                <LuMail className="text-base text-cyan-400" />
-                <span>Get in Touch</span>
+                <LuMail /> Get in touch
               </button>
             </div>
           </div>
+          <div className="order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:max-w-none">
+            <div className="relative mx-auto aspect-[4/4.25] max-w-[370px] rounded-[2rem] border border-slate-200 bg-gradient-to-br from-teal-500/15 via-white to-cyan-500/10 p-3 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:from-teal-500/15 dark:via-[#17191b] dark:to-cyan-500/10 dark:shadow-black/30 sm:p-4 lg:rotate-2">
+              <div className="h-full overflow-hidden rounded-[1.5rem] bg-slate-100 dark:bg-[#111315] lg:-rotate-2">
+                <img src={user} alt="Dharmendra Kumar Ram" loading="eager" className="h-full w-full object-cover object-top" />
+              </div>
 
-          {/* Right Visual Portrait */}
-          <div className="flex-1 flex justify-center lg:justify-end w-full">
-            <ImageWithGlow user={user} />
+            </div>
           </div>
         </div>
 
-        {/* High-Impact Hero Stats Strip */}
         <div
           ref={statsRef}
-          className={`mt-14 pt-10 border-t border-slate-200/60 dark:border-white/10 transition-all duration-700 ease-out delay-200 ${
-            statsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`mt-20 grid grid-cols-1 gap-3 border-t border-slate-200/80 pt-7 transition-all delay-150 duration-700 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4 ${
+            statsVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            <div
-              className={`p-5 rounded-lg border transition-colors duration-200 ${
-                isDark
-                  ? "bg-white/[0.02] border-white/10 hover:border-teal-500/40"
-                  : "bg-white/80 border-slate-200/80 hover:border-teal-500/40 shadow-sm"
-              }`}
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400">
-                  <LuFolderGit2 className="text-lg" />
-                </div>
-                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">
-                  11+
-                </span>
+          {stats.map(({ icon: Icon, value, label, note }) => (
+            <div key={label} className={`flex items-start gap-3 rounded-2xl border p-4 ${isDark ? "border-white/[0.07] bg-white/[0.025]" : "border-slate-200/80 bg-white/80 shadow-sm"}`}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400"><Icon className="h-5 w-5" /></span>
+              <div className="min-w-0">
+                <p className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{value}</p>
+                <p className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-neutral-200">{label}</p>
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-neutral-500">{note}</p>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-neutral-200">
-                Live Platforms
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-neutral-400">
-                Government, healthcare & web apps
-              </p>
             </div>
-
-            <div
-              className={`p-5 rounded-lg border transition-colors duration-200 ${
-                isDark
-                  ? "bg-white/[0.02] border-white/10 hover:border-teal-500/40"
-                  : "bg-white/80 border-slate-200/80 hover:border-teal-500/40 shadow-sm"
-              }`}
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
-                  <LuBriefcase className="text-lg" />
-                </div>
-                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">
-                  2+ Yrs
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-neutral-200">
-                Industry Experience
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-neutral-400">
-                Full-stack engineering at NIRC
-              </p>
-            </div>
-
-            <div
-              className={`p-5 rounded-lg border transition-colors duration-200 ${
-                isDark
-                  ? "bg-white/[0.02] border-white/10 hover:border-teal-500/40"
-                  : "bg-white/80 border-slate-200/80 hover:border-teal-500/40 shadow-sm"
-              }`}
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
-                  <LuGraduationCap className="text-lg" />
-                </div>
-                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">
-                  BCA
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-neutral-200">
-                Tribhuvan University
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-neutral-400">
-                Bachelor in Computer Application
-              </p>
-            </div>
-
-            <div
-              className={`p-5 rounded-lg border transition-colors duration-200 ${
-                isDark
-                  ? "bg-white/[0.02] border-white/10 hover:border-teal-500/40"
-                  : "bg-white/80 border-slate-200/80 hover:border-teal-500/40 shadow-sm"
-              }`}
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                  
-                </div>
-                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">
-                  100%
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-neutral-200">
-                Client Reliability
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-neutral-400">
-                Clean code & scalable architectures
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

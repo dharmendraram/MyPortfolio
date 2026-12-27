@@ -44,7 +44,7 @@ const Footer = ({ onNavigateToAdmin }) => {
           : "border-slate-200 bg-slate-50 text-slate-600"
       }`}
     >
-      <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 py-5 border-b border-slate-200/60 dark:border-white/10">
           {/* Brand Col */}
           <div className="flex items-center gap-3.5 text-left">
